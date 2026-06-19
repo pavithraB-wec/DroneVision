@@ -1,0 +1,37 @@
+# =========================================================
+# DroneVision AI - Python Dependencies
+# Install with: pip install -r requirements.txt --break-system-packages
+# =========================================================
+
+# Web framework
+Flask==3.0.3
+Flask-SQLAlchemy==3.1.1
+Werkzeug==3.0.3
+
+# Production DB driver (MySQL)
+PyMySQL==1.1.0
+
+# Deep Learning / Computer Vision
+torch==2.3.1
+torchvision==0.18.1
+ultralytics==8.2.50
+opencv-python-headless==4.10.0.84
+
+# Custom/open-vocabulary object search (NVIDIA LocateAnything-3B)
+# Research/non-commercial license only — see utils/open_vocab_detector.py
+# transformers: required for LOCAL GPU backend
+# gradio_client: required for REMOTE Hugging Face Space backend (no GPU needed)
+transformers==4.44.2
+gradio_client==1.3.0
+
+# Data handling
+numpy==1.26.4
+pandas==2.2.2
+matplotlib==3.9.0
+
+# Report generation
+reportlab==4.2.2
+openpyxl==3.1.5
+
+# Production server (deployment)
+gunicorn==22.0.0

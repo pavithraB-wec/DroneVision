@@ -1,0 +1,28 @@
+# =========================================================
+# DroneVision AI - Dataset Configuration (Roboflow YOLOv8 export format)
+# Place your annotated dataset folder structure to match this file.
+# =========================================================
+
+train: train/images
+val: valid/images
+test: test/images
+
+# Number of classes
+nc: 8
+
+# Class names (order matters - must match annotation label IDs)
+names:
+  0: tree
+  1: building
+  2: vehicle
+  3: water_body
+  4: road
+  5: crop
+  6: house
+  7: electric_pole
+
+# To add a custom object class:
+# 1. Increase 'nc' by the number of new classes
+# 2. Add the new class name(s) to 'names' with the next index
+# 3. Re-annotate / add images containing the new class in Roboflow
+# 4. Re-export the dataset and retrain

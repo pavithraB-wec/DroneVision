@@ -1,0 +1,61 @@
+/* =========================================================
+   DroneVision AI - Custom Styles
+   ========================================================= */
+
+body {
+    background-color: #F4F7F4;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Hero section */
+.hero-section {
+    border-radius: 12px;
+}
+
+/* Cards */
+.card {
+    border: none;
+    border-radius: 10px;
+}
+
+.card-title {
+    font-weight: 600;
+}
+
+/* Drag and drop zone */
+#dropZone {
+    background-color: #fff;
+    transition: border-color 0.2s ease-in-out, background-color 0.2s ease-in-out;
+}
+
+#dropZone:hover {
+    background-color: #F1F8E9;
+}
+
+#dropZone.border-success {
+    background-color: #E8F5E9;
+}
+
+/* Table styling */
+.table thead {
+    background-color: #2E7D32;
+}
+
+.table thead th {
+    color: white;
+}
+
+/* Navbar links */
+.nav-link:hover {
+    color: #C8E6C9 !important;
+}
+
+/* Footer */
+footer p {
+    font-size: 0.85rem;
+}
+
+/* Responsive image preview */
+#imagePreview {
+    border: 1px solid #ddd;
+}

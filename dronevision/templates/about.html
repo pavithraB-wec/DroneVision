@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}About - DroneVision AI{% endblock %}
+
+{% block content %}
+<h2 class="mb-4"><i class="bi bi-info-circle"></i> About This Project</h2>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <h5>Project Title</h5>
+        <p>DroneVision AI – Drone Image Object Detection and Counting System</p>
+
+        <h5>Objective</h5>
+        <p>To enable users to upload aerial/drone images and automatically detect, classify, and count objects
+        such as trees, buildings, vehicles, water bodies, roads, agricultural crops, houses, and electric poles
+        using a YOLOv8 deep learning model, with results visualized through interactive dashboards and downloadable reports.</p>
+
+        <h5>Technology Stack</h5>
+        <ul>
+            <li><strong>Frontend:</strong> HTML5, CSS3, JavaScript, Bootstrap 5, Chart.js</li>
+            <li><strong>Backend:</strong> Python, Flask</li>
+            <li><strong>Database:</strong> SQLite (development), MySQL (production)</li>
+            <li><strong>Machine Learning / Image Processing:</strong> OpenCV, NumPy, Pandas, Matplotlib</li>
+            <li><strong>Deep Learning:</strong> PyTorch, YOLOv8 (Ultralytics)</li>
+        </ul>
+
+        <h5>Machine Learning Pipeline</h5>
+        <p>Dataset Collection &rarr; Annotation (Roboflow) &rarr; Preprocessing &rarr; YOLOv8 Training &rarr;
+        Validation &rarr; Testing &rarr; Deployment &rarr; Web Integration</p>
+
+        <h5>Performance Targets</h5>
+        <ul>
+            <li>Detection accuracy &gt; 90% (mAP on validation set)</li>
+            <li>Processing time &lt; 5 seconds per image</li>
+            <li>Responsive, mobile-friendly UI</li>
+            <li>Secure password-hashed authentication</li>
+        </ul>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block title %}Admin Panel - DroneVision AI{% endblock %}
+
+{% block content %}
+<h2 class="mb-4"><i class="bi bi-shield-lock"></i> Admin Panel</h2>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="card text-white shadow-sm" style="background-color:#2E7D32;">
+            <div class="card-body">
+                <h6>Total Users</h6>
+                <h2>{{ users|length }}</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-white shadow-sm" style="background-color:#1565C0;">
+            <div class="card-body">
+                <h6>Total Images</h6>
+                <h2>{{ images|length }}</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-white shadow-sm" style="background-color:#EF6C00;">
+            <div class="card-body">
+                <h6>Total Detections</h6>
+                <h2>{{ total_detections }}</h2>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Users -->
+<div class="card shadow-sm mb-4">
+    <div class="card-body">
+        <h5 class="card-title">Manage Users</h5>
+        <div class="table-responsive">
+            <table class="table table-striped">
+                <thead>
+                    <tr><th>ID</th><th>Name</th><th>Email</th><th>Role</th><th>Joined</th><th>Action</th></tr>
+                </thead>
+                <tbody>
+                    {% for u in users %}
+                    <tr>
+                        <td>{{ u.user_id }}</td>
+                        <td>{{ u.name }}</td>
+                        <td>{{ u.email }}</td>
+                        <td><span class="badge bg-{{ 'success' if u.role == 'admin' else 'secondary' }}">{{ u.role }}</span></td>
+                        <td>{{ u.created_at.strftime('%Y-%m-%d') }}</td>
+                        <td>
+                            {% if u.role != 'admin' %}
+                            <a href="{{ url_for('delete_user', user_id=u.user_id) }}" class="btn btn-sm btn-outline-danger" onclick="return confirm('Delete this user and all their data?')">Delete</a>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Images / Logs -->
+<div class="card shadow-sm">
+    <div class="card-body">
+        <h5 class="card-title">Uploaded Images / Detection Logs</h5>
+        <div class="table-responsive">
+            <table class="table table-striped">
+                <thead>
+                    <tr><th>ID</th><th>Image</th><th>Uploaded By (User ID)</th><th>Date</th><th>View</th></tr>
+                </thead>
+                <tbody>
+                    {% for img in images %}
+                    <tr>
+                        <td>{{ img.image_id }}</td>
+                        <td>{{ img.image_name }}</td>
+                        <td>{{ img.user_id }}</td>
+                        <td>{{ img.upload_date.strftime('%Y-%m-%d %H:%M') }}</td>
+                        <td><a href="{{ url_for('results', image_id=img.image_id) }}" class="btn btn-sm btn-outline-success">View</a></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

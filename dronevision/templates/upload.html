@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+{% block title %}Upload Image - DroneVision AI{% endblock %}
+
+{% block content %}
+<h2 class="mb-4"><i class="bi bi-cloud-upload"></i> Upload Drone Image</h2>
+
+<div class="row justify-content-center">
+    <div class="col-md-7">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <form method="POST" enctype="multipart/form-data" id="uploadForm">
+
+                    <!-- Drag & Drop zone -->
+                    <div id="dropZone" class="border border-2 border-dashed rounded p-5 text-center mb-3" style="cursor:pointer;">
+                        <i class="bi bi-cloud-arrow-up fs-1 text-success"></i>
+                        <p class="mb-0">Drag &amp; drop your drone image here, or click to browse</p>
+                        <small class="text-muted">Accepted formats: JPG, JPEG, PNG (max 10 MB)</small>
+                        <input type="file" name="image" id="fileInput" accept=".jpg,.jpeg,.png" hidden required>
+                    </div>
+
+                    <!-- Preview -->
+                    <div id="previewContainer" class="text-center mb-3 d-none">
+                        <img id="imagePreview" src="#" alt="Preview" class="img-fluid rounded border" style="max-height: 300px;">
+                        <p id="fileInfo" class="text-muted small mt-2"></p>
+                    </div>
+
+                    <!-- Custom / open-vocabulary object search (NVIDIA LocateAnything-3B) -->
+                    <div class="mb-3">
+                        <label class="form-label">
+                            <i class="bi bi-search"></i> Find a custom object (optional)
+                            {% if backend_status == 'local' %}
+                                <span class="badge bg-success">GPU ready</span>
+                            {% elif backend_status == 'remote' %}
+                                <span class="badge bg-info text-dark">Online demo mode</span>
+                            {% else %}
+                                <span class="badge bg-secondary">Unavailable</span>
+                            {% endif %}
+                        </label>
+                        <input type="text" name="custom_object" class="form-control"
+                               placeholder="e.g. boat, solar panel, the man in the red shirt"
+                               {% if backend_status == 'unavailable' %}disabled{% endif %}>
+                        <small class="text-muted">
+                            Trees, buildings, vehicles, water bodies, roads, crops, houses, and
+                            electric poles are always detected automatically by the trained YOLOv8
+                            model. Use this box only to additionally search for something else.
+                            {% if backend_status == 'unavailable' %}
+                                <br><span class="text-danger">Custom search needs either an NVIDIA GPU
+                                or the <code>gradio_client</code> library installed — see project docs.</span>
+                            {% else %}
+                                <br>Powered by NVIDIA LocateAnything-3B (research/non-commercial use only).
+                            {% endif %}
+                        </small>
+                    </div>
+
+                    <button type="submit" class="btn btn-success w-100" id="submitBtn" disabled>
+                        <i class="bi bi-cpu"></i> Run Detection
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+    const dropZone = document.getElementById('dropZone');
+    const fileInput = document.getElementById('fileInput');
+    const previewContainer = document.getElementById('previewContainer');
+    const imagePreview = document.getElementById('imagePreview');
+    const fileInfo = document.getElementById('fileInfo');
+    const submitBtn = document.getElementById('submitBtn');
+    const MAX_SIZE = 10 * 1024 * 1024; // 10 MB
+
+    // Click to browse
+    dropZone.addEventListener('click', () => fileInput.click());
+
+    // Drag-over styling
+    ['dragenter', 'dragover'].forEach(evt =>
+        dropZone.addEventListener(evt, e => {
+            e.preventDefault();
+            dropZone.classList.add('border-success');
+        })
+    );
+    ['dragleave', 'drop'].forEach(evt =>
+        dropZone.addEventListener(evt, e => {
+            e.preventDefault();
+            dropZone.classList.remove('border-success');
+        })
+    );
+
+    // Handle dropped files
+    dropZone.addEventListener('drop', e => {
+        const files = e.dataTransfer.files;
+        if (files.length) {
+            fileInput.files = files;
+            handleFile(files[0]);
+        }
+    });
+
+    // Handle browsed files
+    fileInput.addEventListener('change', () => {
+        if (fileInput.files.length) handleFile(fileInput.files[0]);
+    });
+
+    function handleFile(file) {
+        const allowed = ['image/jpeg', 'image/png', 'image/jpg'];
+        if (!allowed.includes(file.type)) {
+            alert('Only JPG, JPEG, and PNG files are allowed.');
+            return;
+        }
+        if (file.size > MAX_SIZE) {
+            alert('File size exceeds 10 MB limit.');
+            return;
+        }
+
+        const reader = new FileReader();
+        reader.onload = e => {
+            imagePreview.src = e.target.result;
+            previewContainer.classList.remove('d-none');
+            fileInfo.textContent = `${file.name} (${(file.size / 1024 / 1024).toFixed(2)} MB)`;
+            submitBtn.disabled = false;
+        };
+        reader.readAsDataURL(file);
+    }
+</script>
+{% endblock %}

@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}DroneVision AI - Home{% endblock %}
+
+{% block content %}
+<div class="hero-section text-center p-5 rounded mb-4" style="background: linear-gradient(135deg, #1B5E20, #4CAF50); color:white;">
+    <h1 class="display-5 fw-bold"><i class="bi bi-camera-reels"></i> DroneVision AI</h1>
+    <p class="lead">Drone Image Object Detection &amp; Counting System</p>
+    <p>Upload aerial drone images and automatically detect, classify, and count trees, buildings, vehicles, water bodies, roads, crops, houses, and electric poles using YOLOv8 Deep Learning.</p>
+    {% if not session.user_id %}
+        <a href="{{ url_for('register') }}" class="btn btn-light btn-lg me-2">Get Started</a>
+        <a href="{{ url_for('login') }}" class="btn btn-outline-light btn-lg">Login</a>
+    {% else %}
+        <a href="{{ url_for('upload') }}" class="btn btn-light btn-lg">Upload Drone Image</a>
+    {% endif %}
+</div>
+
+<div class="row text-center g-4">
+    <div class="col-md-3">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <i class="bi bi-tree fs-1 text-success"></i>
+                <h5 class="mt-2">Trees</h5>
+                <p class="text-muted small">Detect and count vegetation cover</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <i class="bi bi-building fs-1 text-danger"></i>
+                <h5 class="mt-2">Buildings &amp; Houses</h5>
+                <p class="text-muted small">Map urban infrastructure density</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <i class="bi bi-truck fs-1 text-primary"></i>
+                <h5 class="mt-2">Vehicles</h5>
+                <p class="text-muted small">Track traffic and parking density</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <i class="bi bi-water fs-1 text-info"></i>
+                <h5 class="mt-2">Water Bodies</h5>
+                <p class="text-muted small">Monitor lakes, ponds &amp; rivers</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-5 align-items-center">
+    <div class="col-md-6">
+        <h3>How It Works</h3>
+        <ol class="list-group list-group-numbered">
+            <li class="list-group-item">Upload a drone image (JPG/PNG)</li>
+            <li class="list-group-item">Image is enhanced with OpenCV (denoise, contrast)</li>
+            <li class="list-group-item">YOLOv8 detects &amp; classifies objects</li>
+            <li class="list-group-item">Objects are counted per category</li>
+            <li class="list-group-item">Results shown on dashboard with downloadable reports</li>
+        </ol>
+    </div>
+    <div class="col-md-6 text-center">
+        <i class="bi bi-cpu" style="font-size: 10rem; color:#4CAF50;"></i>
+    </div>
+</div>
+{% endblock %}

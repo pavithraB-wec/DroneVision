@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Reports - DroneVision AI{% endblock %}
+
+{% block content %}
+<h2 class="mb-4"><i class="bi bi-file-earmark-text"></i> My Reports</h2>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Image</th>
+                        <th>Upload Date</th>
+                        <th>View</th>
+                        <th>PDF</th>
+                        <th>CSV</th>
+                        <th>Excel</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for img in images %}
+                    <tr>
+                        <td>{{ img.image_id }}</td>
+                        <td>{{ img.image_name }}</td>
+                        <td>{{ img.upload_date.strftime('%Y-%m-%d %H:%M') }}</td>
+                        <td><a href="{{ url_for('results', image_id=img.image_id) }}" class="btn btn-sm btn-outline-success">View</a></td>
+                        <td><a href="{{ url_for('export_report', image_id=img.image_id, fmt='pdf') }}" class="btn btn-sm btn-outline-danger"><i class="bi bi-file-pdf"></i></a></td>
+                        <td><a href="{{ url_for('export_report', image_id=img.image_id, fmt='csv') }}" class="btn btn-sm btn-outline-primary"><i class="bi bi-file-earmark-spreadsheet"></i></a></td>
+                        <td><a href="{{ url_for('export_report', image_id=img.image_id, fmt='excel') }}" class="btn btn-sm btn-outline-success"><i class="bi bi-file-earmark-excel"></i></a></td>
+                    </tr>
+                    {% else %}
+                    <tr><td colspan="7" class="text-center text-muted">No reports yet. Upload an image to get started.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - DroneVision AI{% endblock %}
+
+{% block content %}
+<h2 class="mb-4"><i class="bi bi-speedometer2"></i> Dashboard</h2>
+
+<!-- Stat Cards -->
+<div class="row g-3 mb-4">
+    <div class="col-md-3">
+        <div class="card text-white shadow-sm" style="background-color:#2E7D32;">
+            <div class="card-body">
+                <h6>Total Images Uploaded</h6>
+                <h2>{{ total_images }}</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white shadow-sm" style="background-color:#1565C0;">
+            <div class="card-body">
+                <h6>Total Objects Detected</h6>
+                <h2>{{ total_objects }}</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white shadow-sm" style="background-color:#EF6C00;">
+            <div class="card-body">
+                <h6>Avg. Confidence (Accuracy)</h6>
+                <h2>{{ avg_confidence }}%</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white shadow-sm" style="background-color:#6A1B9A;">
+            <div class="card-body">
+                <h6>Object Categories</h6>
+                <h2>{{ class_counts|length }}</h2>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Charts -->
+<div class="row g-4 mb-4">
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">Object Counts (Bar Chart)</h5>
+                <canvas id="barChart"></canvas>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">Object Distribution (Pie Chart)</h5>
+                <canvas id="pieChart"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Detection History -->
+<div class="card shadow-sm">
+    <div class="card-body">
+        <h5 class="card-title">Detection History</h5>
+        <div class="table-responsive">
+            <table class="table table-striped table-hover">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Image Name</th>
+                        <th>Upload Date</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for img in recent_images %}
+                    <tr>
+                        <td>{{ img.image_id }}</td>
+                        <td>{{ img.image_name }}</td>
+                        <td>{{ img.upload_date.strftime('%Y-%m-%d %H:%M') }}</td>
+                        <td><a href="{{ url_for('results', image_id=img.image_id) }}" class="btn btn-sm btn-outline-success">View</a></td>
+                    </tr>
+                    {% else %}
+                    <tr><td colspan="4" class="text-center text-muted">No images uploaded yet.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+    const classCounts = {{ class_counts|tojson }};
+    const labels = Object.keys(classCounts);
+    const values = Object.values(classCounts);
+
+    const colors = ['#4CAF50','#F44336','#2196F3','#00BCD4','#9E9E9E','#FFC107','#9C27B0','#FF5722'];
+
+    // Bar Chart
+    new Chart(document.getElementById('barChart'), {
+        type: 'bar',
+        data: {
+            labels: labels,
+            datasets: [{
+                label: 'Count',
+                data: values,
+                backgroundColor: colors
+            }]
+        },
+        options: { responsive: true, plugins: { legend: { display: false } } }
+    });
+
+    // Pie Chart
+    new Chart(document.getElementById('pieChart'), {
+        type: 'pie',
+        data: {
+            labels: labels,
+            datasets: [{
+                data: values,
+                backgroundColor: colors
+            }]
+        },
+        options: { responsive: true }
+    });
+</script>
+{% endblock %}
