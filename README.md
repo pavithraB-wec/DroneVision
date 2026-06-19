@@ -23,21 +23,6 @@ pip install -r requirements.txt --break-system-packages
 python app.py
 ```
 
-Visit **http://localhost:5000**
-Default admin login: `admin@dronevision.ai` / `admin123` (change immediately).
-
-## Full Documentation
-
-See [`docs/PROJECT_DOCUMENTATION.md`](docs/PROJECT_DOCUMENTATION.md) for:
-- System Architecture Diagram
-- Database Schema (ERD)
-- Folder Structure
-- UML Diagrams (Use Case, Sequence, Activity, Data Flow)
-- API Endpoint Reference
-- Deployment Guide (MySQL + Gunicorn + Nginx)
-- Testing Guide
-- Module-by-module explanations in simple language
-
 ## Training Your Own Model
 
 1. Collect 1000+ drone images (varied altitude/weather/lighting)
